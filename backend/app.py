@@ -16,6 +16,7 @@ FRONTEND_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "frontend"))
 
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 CORS(app)
+init_db(force_reset=False)
 
 
 def get_db() -> sqlite3.Connection:
@@ -431,6 +432,8 @@ def export_inventory_csv():
 
 
 if __name__ == "__main__":
-    init_db(force_reset=False)
-    print("Starting Retail Store POS server at http://127.0.0.1:5000")
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    host = "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1"
+    debug = not os.environ.get("PORT")
+    print(f"Starting Retail Store POS server at http://{host}:{port}")
+    app.run(host=host, port=port, debug=debug)
