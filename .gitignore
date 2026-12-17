@@ -1,0 +1,4 @@
+backend/.venv/
+backend/retailpro.db
+__pycache__/
+*.pyc
